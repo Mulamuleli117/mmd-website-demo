@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Compare MMD Bespoke Funerals burial plans, Presidential Package and cash funeral options.">
+<title>Funeral Plans | MMD Bespoke Funerals</title>
+<link rel="stylesheet" href="style.css">
+<style>
+
+
+/* Mobile plan comparison: one clear card per plan */
+.mobile-plan-cards { display:none; }
+@media (max-width:680px) {
+  .compare-wrap { display:none !important; }
+  .mobile-plan-cards {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:16px !important;
+  }
+  .mobile-plan-card {
+    overflow:hidden;
+    background:#fff;
+    border:1px solid #dcebf2;
+    border-radius:18px;
+    box-shadow:0 8px 24px rgba(0,55,85,.07);
+  }
+  .mobile-plan-card-head {
+    padding:19px 20px 17px;
+    color:#fff;
+    background:linear-gradient(135deg,#07364d 0%,#075b78 100%);
+  }
+  .mobile-plan-card-head .plan-kicker {
+    display:inline-block;
+    margin-bottom:8px;
+    color:#9be7ff;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+  .mobile-plan-card-head h3 {
+    margin:0 0 7px;
+    color:#fff;
+    font-size:19px;
+    line-height:1.2;
+    font-weight:850;
+  }
+  .mobile-plan-card-head .mobile-plan-price {
+    color:#66d9ff;
+    font-size:25px;
+    line-height:1.1;
+    font-weight:900;
+    letter-spacing:-.04em;
+    white-space:nowrap;
+  }
+  .mobile-plan-card-head .mobile-plan-price small {
+    color:#d8edf5;
+    font-size:11px;
+    font-weight:650;
+    letter-spacing:0;
+  }
+  .mobile-plan-benefits { padding:5px 18px 9px; }
+  .mobile-plan-benefit {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    min-height:47px;
+    padding:11px 0;
+    border-bottom:1px solid #edf2f5;
+  }
+  .mobile-plan-benefit:last-child { border-bottom:0; }
+  .mobile-plan-benefit span:first-child {
+    min-width:0;
+    color:#536b79;
+    font-size:12px;
+    line-height:1.4;
+    font-weight:650;
+  }
+  .mobile-plan-benefit strong {
+    flex:0 0 auto;
+    max-width:48%;
+    color:#073b55;
+    font-size:13px;
+    line-height:1.35;
+    font-weight:850;
+    text-align:right;
+    white-space:normal;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
+  .mobile-plan-benefit strong.is-included {
+    color:#078db5;
+    font-size:17px;
+  }
+  .mobile-plan-benefit strong.is-unavailable {
+    color:#9aaab3;
+    font-weight:650;
+  }
+  .mobile-plan-card.is-featured { border-color:#80d7ee; }
+  .mobile-plan-card.is-featured .mobile-plan-card-head {
+    background:linear-gradient(135deg,#064b68 0%,#0789b0 100%);
+  }
+  .mobile-plan-card .mobile-plan-badge {
+    display:inline-block;
+    margin-left:7px;
+    padding:4px 7px;
+    border-radius:999px;
+    color:#06384d;
+    background:#a8edff;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:.04em;
+    vertical-align:middle;
+  }
+  .terms {
+    margin-top:18px !important;
+    padding:0 2px !important;
+    font-size:11px !important;
+    line-height:1.65 !important;
+  }
+}
+@media (min-width:681px) {
+  .mobile-plan-cards { display:none !important; }
+}
+</style>
+
+</head>
+<body>
+
+<header class="header"><nav class="container nav">
+ <nav class="container nav">
+<a class="brand nav-brand" href="index.html" aria-label="MMD Bespoke Funerals home">
+    <img class="nav-brand-logo" src="assets/mmd-bespoke-logo.png" alt="MMD Bespoke Funerals">
+</a>
+<div class="nav-links" id="navLinks"><a href="index.html">Home</a><a class="active" href="plans.html">Our Plans</a><a href="index.html#services">Services</a><a href="index.html#about">About MMD</a><a href="#apply">Contact</a></div>
+<div class="nav-actions"><a class="btn btn-primary" href="#apply">Apply for cover <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="container"><span class="eyebrow" style="color:#8de1ff">MMD Bespoke Funerals</span><h1>Find the cover<br>that fits your family.</h1><p>Explore our burial plans, Presidential Package and cash funeral options. Compare the details and contact our team if you need help choosing.</p><div class="btn-row"><a class="btn btn-primary" href="#burial">Explore burial plans ↓</a><a class="btn btn-outline" href="https://wa.me/27645582706?text=Hi%20MMD%2C%20please%20help%20me%20choose%20a%20funeral%20plan.">Ask us on WhatsApp</a></div></div></section>
+<section class="section" id="burial"><div class="container"><div class="section-head"><span class="eyebrow">Burial cover</span><h2>Three plans. One caring promise.</h2><p>These Burial Plans are listed as covering up to 14 members, with no waiting period and no age limit. Review the package details below.</p></div>
+<div class="plan-grid">
+<article class="plan-card"><span class="plan-tag">BESPOKE</span><h3>Bespoke Package</h3><div class="price">R100 <small>/ month</small></div><p class="cash-benefit">Cash benefit: <b>R1 000</b></p><ul><li>Covers 14 members</li><li>No waiting period</li><li>No age limit</li><li>Collection and mortuary storage</li><li>Death registration</li><li>Funeral notice</li></ul><a class="btn btn-light" href="#apply" data-plan="MMD Burial Plan - Bespoke R100">Choose Bespoke →</a></article>
+<article class="plan-card popular"><span class="plan-tag">MOST POPULAR · PREMIUM</span><h3>Premium Package</h3><div class="price">R160 <small>/ month</small></div><p class="cash-benefit">Cash benefit: <b>R2 500</b></p><ul><li>Covers 14 members</li><li>No waiting period</li><li>No age limit</li><li>Full funeral service</li><li>Collection, storage and registration</li><li>Coffin / casket and hearse</li></ul><a class="btn btn-white" href="#apply" data-plan="MMD Burial Plan - Premium R160">Choose Premium →</a></article>
+<article class="plan-card"><span class="plan-tag">EXECUTIVE</span><h3>Executive Package</h3><div class="price">R220 <small>/ month</small></div><p class="cash-benefit">Cash benefit: <b>R3 500</b></p><ul><li>Covers 14 members</li><li>No waiting period</li><li>No age limit</li><li>Executive service and extras</li><li>Full setup: tent, chairs and tables</li><li>Digital and physical programmes</li></ul><a class="btn btn-light" href="#apply" data-plan="MMD Burial Plan - Executive R220">Choose Executive →</a></article>
+</div><div class="notice">Flexible cover: the MMD plan information states that you can change cover levels, add members or remove members. Please confirm the applicable policy rules and any conditions with MMD.</div></div></section>
+<section class="section soft"><div class="container"><div class="section-head"><span class="eyebrow">Side-by-side</span><h2>Compare the Burial Plans.</h2><p>A quick overview of the benefits listed for each package.</p></div>
+<div class="compare-wrap"><table class="compare"><thead><tr><th>What's included</th><th>Bespoke<br>R100 p/m</th><th>Premium<br>R160 p/m</th><th>Executive<br>R220 p/m</th></tr></thead><tbody>
+<tr><td>Members covered</td><td>14</td><td>14</td><td>14</td></tr><tr><td>Cash benefit</td><td>R1 000</td><td>R2 500</td><td>R3 500</td></tr><tr><td>Waiting period</td><td>None</td><td>None</td><td>None</td></tr><tr><td>Age limit</td><td>None</td><td>None</td><td>None</td></tr><tr><td>Collection and storage</td><td class="included">✓</td><td class="included">✓</td><td class="included">✓</td></tr><tr><td>Coffin / casket / dome</td><td class="included">✓</td><td class="included">✓</td><td class="included">Premium</td></tr><tr><td>Hearse and family car</td><td class="included">✓</td><td class="included">✓</td><td class="included">✓</td></tr><tr><td>Tents, chairs, tables and toilet</td><td>—</td><td class="included">✓</td><td class="included">✓</td></tr><tr><td>Programmes and funeral notice</td><td class="included">✓</td><td class="included">✓</td><td class="included">✓</td></tr>
+</tbody></table></div><div class="mobile-plan-cards" id="mobilePlanCards" aria-label="Burial plan comparison"></div><p class="terms">Benefits are shown as supplied in the MMD plan information. Confirm the full policy wording, eligibility, exclusions and benefit conditions with MMD before joining.</p></div></section>
+<section class="section" id="presidential"><div class="container"><div class="section-head"><span class="eyebrow">A complete send-off</span><h2>The Presidential Package.</h2><p>Comprehensive funeral arrangements with a range of added touches for the family.</p></div>
+<div class="president"><div class="president-price"><span class="eyebrow" style="color:#8de1ff">Presidential</span><h3 style="margin-top:15px">Presidential Package</h3><div class="price">R595<small style="font-size:.9rem;letter-spacing:0"> / month</small></div><p>Covers 10 people</p><a class="btn btn-white" style="margin-top:22px" href="#apply" data-plan="Presidential Package - R595">Enquire about this plan →</a></div>
+<div><h3>Package inclusions</h3><div class="president-list" id="presidentialPackageInclusions"><span>Dome casket</span><span>150 plastic chairs</span><span>9m × 18m white tent</span><span>2 non-flush toilets</span><span>200 funeral programmes</span><span>Front décor and 2 plinths with flower vases</span><span>1.8m × 2m backdrop</span><span>R1 500 grocery voucher</span><span>Storage</span><span>Full-service repatriation</span><span>Hearse</span><span>Bespoke family luxury cars</span><span>Radio announcement</span><span>Cemetery décor</span><span>Coffin spray and sympathy flowers</span><span>Medium round pose</span><span>VIP refreshments</span><span>R300 airtime</span><span>Cemetery sound</span><span>Send-off white doves</span></div>
+<p class="terms">New entrants: 6 months waiting period. No waiting period for accidental death, provided the inception premium was paid. 12-month waiting period for suicide. Premium payable monthly in advance. Entry age 18–84 years. Terms and conditions apply.</p></div></div></div></section>
+<section class="section dark-band" id="cash"><div class="container dark-inner"><div><span class="eyebrow" style="color:#8de1ff">Cash funeral cover</span><h2>No policy?<br>No worry.</h2><p>Ask about MMD Cash Funeral Services for families who need funeral assistance without an existing policy.</p><div class="btn-row"><a class="btn btn-primary" href="#apply" data-plan="Cash Funeral Cover - R20 000 from R138">Get a cash quote →</a><a class="btn btn-outline" href="https://wa.me/27645582706?text=Hi%20MMD%2C%20I%20would%20like%20to%20ask%20about%20cash%20funeral%20services.">WhatsApp MMD</a></div></div><div><div class="cash-amount">R20 000</div><p>Advertised cash cover from <strong style="color:#fff">R138 per month</strong>.</p></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">More options</span><h2>Looking for a financial plan?</h2><p>MMD's supplied information also mentions financial plan options starting from R50 per month. Contact the team for current details and eligibility.</p><a class="btn btn-navy" href="#apply" data-plan="Financial Plan - from R50">Enquire about financial plans →</a></div></div></section>
+<section class="section soft"><div class="container"><div class="section-head"><span class="eyebrow">Before you apply</span><h2>Plan questions, answered.</h2></div><div class="faq">
+<div class="faq-item open"><button class="faq-q" aria-expanded="true">How many people are covered?<span>−</span></button><div class="faq-a">The Bespoke, Premium and Executive Burial Plans cover 14 members. The Presidential Package covers 10 people.</div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">What are the waiting periods?<span>＋</span></button><div class="faq-a">The Burial Plans are listed with no waiting period. Presidential has a 6-month waiting period for new entrants, no waiting period for accidental death provided the inception premium was paid, and a 12-month waiting period for suicide. Terms and conditions apply.</div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Is there an age limit?<span>＋</span></button><div class="faq-a">The Burial Plans are listed with no age limit. The Presidential Package lists an entry age of 18–84 years.</div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Can I change my cover later?<span>＋</span></button><div class="faq-a">MMD's plan information says members can change cover levels, add members or remove members. Confirm the applicable conditions with MMD.</div></div>
+</div></div></section>
+<section class="section" id="apply"><div class="container contact-grid">
+<div class="contact-copy"><span class="eyebrow">Take the next step</span><h2>Enquire about a plan.</h2><p>Choose the package you are interested in and send your details to the MMD team on WhatsApp.</p><div class="contact-detail"><span>☎</span><div><b>Call MMD</b><span>015 023 0689<br>012 023 2722</span></div></div><div class="contact-detail"><span>◉</span><div><b>WhatsApp</b><span>064 558 2706</span></div></div><div class="contact-detail"><span>⌖</span><div><b>Location</b><span>Gaba Opposite Usave<br>Thohoyandou · Malamulele</span></div></div></div>
+<div class="form-card"><h3>Apply / request a callback</h3><p>Fill in your contact details. WhatsApp will open with your enquiry for you to review and send.</p>
+<form onsubmit="sendWA(event)"><div class="form-grid">
+<div class="field"><label for="fname">First name *</label><input id="fname" required autocomplete="given-name"></div><div class="field"><label for="lname">Last name *</label><input id="lname" required autocomplete="family-name"></div>
+<div class="field"><label for="phone">Phone number *</label><input id="phone" type="tel" required autocomplete="tel"></div><div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email"></div>
+<div class="field full"><label for="product">Plan of interest</label><select id="product"><option>MMD Burial Plan - Bespoke R100</option><option>MMD Burial Plan - Premium R160</option><option>MMD Burial Plan - Executive R220</option><option>Presidential Package - R595</option><option>Cash Funeral Cover - R20 000 from R138</option><option>Cash Funeral Service - No Policy</option><option>Financial Plan - from R50</option></select></div>
+<div class="field full"><label for="message">Message (optional)</label><input id="message" placeholder="Any questions for the MMD team?"></div>
+</div><button class="btn btn-primary" type="submit">Continue to WhatsApp →</button><p class="form-note">Please do not enter identity or banking details in this enquiry form. Review your WhatsApp message before sending.</p></form>
+</div></div></section>
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <nav class="container nav">
+<a class="brand nav-brand" href="index.html" aria-label="MMD Bespoke Funerals home">
+    <img class="nav-brand-logo" src="assets/mmd-bespoke-logo.png" alt="MMD Bespoke Funerals">
+</a>
+             </div>
+             <div>
+                <h4>Explore</h4>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="#burial">Burial Plans</a>
+                    <a href="#presidential">Presidential Package</a>
+                    <a href="#cash">Cash Funeral Cover</a>
+                </div>
+            </div>
+            <div><h4>Contact MMD</h4>
+                <div class="footer-links">
+                    <a href="tel:0150230689">015 023 0689</a>
+                    <a href="tel:0120232722">012 023 2722</a>
+                    <a href="https://wa.me/27645582706">WhatsApp 064 558 2706</a>
+                    <span>Gaba Opposite Usave</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 MMD Bespoke Funerals. All rights reserved.</span>
+            <span>Terms and conditions apply.</span>
+        </div>
+    </div>
+</footer>
+<script>
+const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('show');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'×':'☰'});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('show');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰'}));
+document.querySelectorAll('.faq-q').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('.faq-item'),open=item.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.querySelector('span').textContent=open?'−':'＋'}));
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{const select=document.getElementById('product');for(const option of select.options){if(option.text===a.dataset.plan){select.value=option.value;break}}}));
+function sendWA(e){e.preventDefault();const val=id=>document.getElementById(id).value.trim();const lines=['Hi MMD, I would like to enquire about a plan.','Name: '+val('fname')+' '+val('lname'),'Phone: '+val('phone'),'Email: '+(val('email')||'Not provided'),'Plan: '+val('product'),'Message: '+(val('message')||'No additional message')];window.open('https://wa.me/27645582706?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener,noreferrer')}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="mmd-config.js"></script>
+<script src="mmd-public.js"></script>
+
+<script>
+/* Build accessible, readable mobile plan cards from the same comparison table data. */
+document.addEventListener('DOMContentLoaded', function () {
+  const table = document.querySelector('.compare');
+  const target = document.getElementById('mobilePlanCards');
+  if (!table || !target || !table.tHead || !table.tBodies.length) return;
+
+  const headers = Array.from(table.tHead.rows[0].cells).slice(1).map(function (cell) {
+    return cell.innerText.replace(/\s+/g, ' ').trim();
+  });
+  const plans = headers.map(function (header, index) {
+    const match = header.match(/^(.*?)\s+(R[\d\s,]+)\s*p\/m$/i);
+    return {
+      name: match ? match[1].trim() : header,
+      price: match ? match[2].replace(/\s+/g, ' ').trim() : '',
+      index: index + 1
+    };
+  });
+
+  plans.forEach(function (plan, planIndex) {
+    const card = document.createElement('article');
+    card.className = 'mobile-plan-card' + (planIndex === 1 ? ' is-featured' : '');
+
+    const head = document.createElement('div');
+    head.className = 'mobile-plan-card-head';
+
+    const kicker = document.createElement('span');
+    kicker.className = 'plan-kicker';
+    kicker.textContent = 'MMD BURIAL PLAN';
+
+    const title = document.createElement('h3');
+    title.textContent = plan.name;
+    if (planIndex === 1) {
+      const badge = document.createElement('span');
+      badge.className = 'mobile-plan-badge';
+      badge.textContent = 'POPULAR';
+      title.appendChild(badge);
+    }
+
+    const price = document.createElement('div');
+    price.className = 'mobile-plan-price';
+    price.appendChild(document.createTextNode(plan.price || 'Contact MMD'));
+    if (plan.price) {
+      const small = document.createElement('small');
+      small.textContent = ' / month';
+      price.appendChild(small);
+    }
+
+    head.append(kicker, title, price);
+
+    const benefits = document.createElement('div');
+    benefits.className = 'mobile-plan-benefits';
+
+    Array.from(table.tBodies[0].rows).forEach(function (row) {
+      const cells = Array.from(row.cells);
+      if (cells.length <= plan.index) return;
+
+      const item = document.createElement('div');
+      item.className = 'mobile-plan-benefit';
+
+      const label = document.createElement('span');
+      label.textContent = cells[0].innerText.replace(/\s+/g, ' ').trim();
+
+      const value = document.createElement('strong');
+      const rawValue = cells[plan.index].innerText.replace(/\s+/g, ' ').trim();
+      value.textContent = rawValue;
+
+      if (cells[plan.index].classList.contains('included') || rawValue === '✓') {
+        value.classList.add('is-included');
+        if (rawValue === '✓') value.textContent = '✓';
+      } else if (rawValue === '—' || rawValue === '-') {
+        value.classList.add('is-unavailable');
+      }
+
+      item.append(label, value);
+      benefits.appendChild(item);
+    });
+
+    card.append(head, benefits);
+    target.appendChild(card);
+  });
+});
+</script>
+
+</body></html>

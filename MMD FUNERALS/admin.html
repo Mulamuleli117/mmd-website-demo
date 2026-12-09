@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MMD Admin | Bespoke Funerals</title>
+<link rel="stylesheet" href="style.css">
+<style id="mmd-admin-redesign">
+:root{--admin-ink:#152b3b;--admin-navy:#092f49;--admin-blue:#087da5;--admin-aqua:#dff4f8;--admin-line:#e4ebef;--admin-bg:#f3f6f8;--admin-shadow:0 12px 34px rgba(15,43,59,.07)}
+body:has(.shell){background:var(--admin-bg)!important;color:var(--admin-ink)}
+.login-wrap{background:radial-gradient(circle at 15% 15%,#1b6880 0,transparent 32%),linear-gradient(135deg,#062c43,#0b4d68)!important;min-height:100vh;min-height:100dvh;padding:22px 14px!important;overflow-y:auto!important;align-items:center!important}
+.login-card{border:1px solid #ffffff30!important;border-radius:24px!important;box-shadow:0 24px 70px #001c2c55!important;width:min(100%,430px)!important;padding:26px!important}
+.shell{grid-template-columns:270px minmax(0,1fr)!important;min-height:100vh}
+.sidebar{background:linear-gradient(180deg,#082f47,#0b4962)!important;padding:27px 18px!important;gap:32px!important;box-shadow:8px 0 30px #062d4010}
+.sidebar .logo{display:flex;align-items:center;gap:12px;padding:0 10px 20px!important;border-bottom:1px solid #ffffff20}
+.sidebar .mark{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#e2f7fb!important;color:#0a4560;font-weight:950;font-size:13px}
+.side-label{padding:0 12px 8px!important;color:#86b6c8!important}
+.sidebar .nav{display:grid!important;gap:7px!important}
+.sidebar .nav button{padding:13px 14px!important;border-radius:12px!important;color:#d5e8ee!important;transition:.2s}
+.sidebar .nav button.active{background:#ffffff1c!important;color:white!important;box-shadow:inset 3px 0 #76d5e5}
+.sidebar .nav button:hover{background:#ffffff12!important}
+.side-bottom{border-top:1px solid #ffffff20;padding:18px 10px 0!important;line-height:1.7}
+.main{min-width:0}
+.topbar{height:78px!important;padding:0 38px!important;background:#ffffffed!important;backdrop-filter:blur(12px);border-bottom:1px solid var(--admin-line)!important}
+.topbar h1{font-size:21px!important;letter-spacing:-.03em;color:var(--admin-ink)}
+.content{max-width:1500px!important;padding:34px 38px!important}
+.page-head{margin-bottom:23px!important}
+.page-head h2{font-size:26px!important;letter-spacing:-.04em;color:var(--admin-ink)}
+.page-head p{font-size:13px!important;line-height:1.6}
+.panel,.stat{border:1px solid var(--admin-line)!important;border-radius:18px!important;box-shadow:var(--admin-shadow)!important}
+.panel{padding:24px!important}
+.stat{padding:21px!important;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:76px;height:76px;border-radius:50%;background:var(--admin-aqua);right:-25px;top:-25px;opacity:.8}
+.stat span,.stat strong{position:relative;z-index:1}
+.stat strong{color:#0b4962;font-size:31px!important}
+.btn{border-radius:10px!important;background:#087da5!important;box-shadow:0 5px 12px #087da522}
+.btn:hover{filter:brightness(.94);transform:translateY(-1px)}
+.btn.secondary{background:#e8f4f7!important;color:#07516d!important;box-shadow:none}
+.btn.ghost{background:#fff!important;color:#315064!important;border:1px solid var(--admin-line)!important;box-shadow:none}
+.btn.danger{background:#fff0ef!important;color:#b33b35!important;box-shadow:none}
+input,select,textarea{border:1px solid #dce5e9!important;border-radius:10px!important;background:#fbfdfe!important;padding:11px 12px!important}
+input:focus,select:focus,textarea:focus{outline:3px solid #0b8bb51c!important;border-color:#0b8bb5!important}
+.field label{font-size:12px!important;font-weight:800!important;color:#315064!important;margin-bottom:7px}
+th{background:#f7fafb;color:#69808c!important}
+td{padding:15px 12px!important}
+table{border-collapse:separate!important;border-spacing:0}
+tbody tr:hover{background:#f8fbfc}
+.pill{background:#e6f7f3!important;color:#08765e!important}
+.gallery-item{border:1px solid var(--admin-line)!important;border-radius:16px!important;box-shadow:var(--admin-shadow)}
+.gallery-item img{height:190px!important}
+.gallery-item div{padding:16px!important}
+.plan-image-preview{display:block;max-width:260px;width:100%;height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--admin-line);margin-top:10px}
+.notice{border-radius:12px!important;background:#edf8fb!important;border-color:#cdeaf1!important}
+.toast{border-radius:12px!important;box-shadow:0 15px 35px #001c2c30!important}
+#loginError{display:block!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.5!important;color:#b42318!important;font-size:13px!important}
+#loginForm button[type=submit]{width:100%;min-height:48px}
+#loginForm button[type=submit]:disabled{opacity:.75;cursor:wait}
+html,body{overflow-x:hidden!important}
+@media(max-width:900px){
+  .shell{display:flex!important;flex-direction:column!important;width:100%!important;min-height:100dvh!important}
+  .sidebar{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;padding:14px 12px!important;gap:10px!important}
+  .sidebar .logo{display:flex!important;width:100%!important;padding:0 10px 16px!important}
+  .side-label,.side-bottom{display:block!important;width:100%!important}
+  .side-bottom{margin-top:16px!important;padding:14px 10px 0!important}
+  .sidebar .nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;overflow:visible!important;white-space:normal!important;gap:6px!important}
+  .sidebar .nav button{display:flex!important;width:100%!important;flex:none!important;justify-content:flex-start!important;text-align:left!important;white-space:normal!important}
+  .main,.content,.tab{width:100%!important;min-width:0!important}
+  .topbar{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;height:auto!important;min-height:64px!important;padding:12px 15px!important;gap:10px!important;position:static!important}
+  .topbar-right{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;gap:8px!important}
+  .topbar-right>*{width:100%!important}
+  .content{display:block!important;padding:16px 12px!important}
+  .page-head{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+  .page-head>*,.page-head .btn{width:100%!important}
+  .stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important}
+  .stat,.panel,.gallery-item{width:100%!important;min-width:0!important}
+  .panel{padding:16px 12px!important;overflow:hidden!important}
+  .toolbar,.actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;gap:9px!important}
+  .toolbar>*,.actions>*{width:100%!important;max-width:100%!important}
+  .grid-form{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;gap:12px!important}
+  .grid-form .wide{grid-column:1!important}
+  .field,.field input,.field select,.field textarea,input,select,textarea{width:100%!important;min-width:0!important}
+  .gallery-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;width:100%!important}
+  .table-wrap{width:100%!important;overflow:visible!important}
+  .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block!important;width:100%!important;min-width:0!important}
+  .table-wrap thead,.table-wrap th{display:none!important}
+  .table-wrap tr{padding:10px 12px!important;margin:0 0 12px!important;border:1px solid var(--admin-line)!important;border-radius:12px!important;background:#fff!important}
+  .table-wrap td{display:block!important;padding:7px 0!important;text-align:left!important;border:0!important;overflow-wrap:anywhere!important}
+  .table-wrap td .actions{display:flex!important;flex-direction:column!important;width:100%!important}
+  .table-wrap td .btn{width:100%!important}
+  .gallery-item img{width:100%!important;height:auto!important;max-height:240px!important;object-fit:cover!important}
+  .login-wrap{display:flex!important;align-items:center!important;justify-content:center!important;min-height:100dvh!important;padding:16px!important}
+  .login-card{width:100%!important;max-width:430px!important}
+}
+@media(max-width:560px){
+  .content{padding:13px 10px 24px!important}
+  .panel{padding:14px 12px!important}
+  .stats{grid-template-columns:minmax(0,1fr)!important}
+  .gallery-grid{grid-template-columns:minmax(0,1fr)!important}
+  .sidebar .nav button{min-height:42px!important;font-size:12px!important}
+  .topbar h1{font-size:18px!important}
+  .topbar-right #userEmail{display:block!important;overflow-wrap:anywhere!important}
+  .login-card{padding:22px 17px!important}
+}
+
+/* Compact collapsible admin navigation on phones */
+.admin-menu-toggle{display:none}
+@media(max-width:900px){
+  .admin-menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;align-self:flex-start;width:auto!important;min-height:42px;padding:9px 14px!important;border:1px solid #087da5!important;border-radius:10px!important;background:#087da5!important;color:#fff!important;font-weight:800}
+  .sidebar:not(.mobile-open) .side-label,
+  .sidebar:not(.mobile-open) .sidebar-nav-wrap,
+  .sidebar:not(.mobile-open) .side-bottom{display:none!important}
+  .sidebar:not(.mobile-open) .logo{border:0!important;padding-bottom:0!important}
+  .sidebar.mobile-open .side-label,
+  .sidebar.mobile-open .side-bottom{display:block!important}
+  .sidebar.mobile-open .sidebar-nav-wrap{display:block!important}
+  .sidebar.mobile-open .nav{display:flex!important}
+  .topbar{align-items:flex-start!important}
+}
+
+/* Mobile admin navigation: readable slide-out drawer */
+@media(max-width:900px){
+  #appView.shell{display:block!important;position:relative!important;min-height:100dvh!important}
+  #appView .sidebar{
+    position:fixed!important;inset:0 auto 0 0!important;
+    width:min(86vw,320px)!important;height:100dvh!important;
+    min-height:100dvh!important;max-height:100dvh!important;
+    overflow-y:auto!important;z-index:1002!important;
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    padding:22px 18px!important;gap:24px!important;
+    transform:translateX(-105%)!important;transition:transform .25s ease!important;
+    box-shadow:12px 0 36px rgba(0,0,0,.25)!important;
+    background:linear-gradient(180deg,#082f47,#0b4962)!important;
+  }
+  #appView .sidebar.mobile-open{transform:translateX(0)!important}
+  #appView .sidebar .logo{display:flex!important;align-items:center!important;width:100%!important;padding:0 4px 20px!important;border-bottom:1px solid #ffffff30!important}
+  #appView .sidebar .logo>span:last-child{font-size:17px!important;line-height:1.5!important;color:#fff!important}
+  #appView .sidebar .logo small{font-size:11px!important}
+  #appView .sidebar .side-label{display:block!important;padding:0 12px 10px!important;font-size:12px!important;letter-spacing:.12em!important;color:#a9cfdd!important}
+  #appView .sidebar .sidebar-nav-wrap{display:block!important;width:100%!important}
+  #appView .sidebar .nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;gap:9px!important}
+  #appView .sidebar .nav button{
+    display:flex!important;align-items:center!important;width:100%!important;min-height:54px!important;
+    flex:none!important;padding:14px 16px!important;border-radius:12px!important;
+    color:#f0f8fb!important;font-size:16px!important;font-weight:750!important;
+    line-height:1.35!important;text-align:left!important;white-space:normal!important;
+    background:transparent!important;border:1px solid #ffffff20!important;
+  }
+  #appView .sidebar .nav button.active{background:#ffffff20!important;border-color:#76d5e5!important;box-shadow:inset 4px 0 #76d5e5!important}
+  #appView .sidebar .side-bottom{display:block!important;margin-top:auto!important;width:100%!important;padding:18px 8px 8px!important;font-size:13px!important;line-height:1.7!important;color:#c9e3eb!important;border-top:1px solid #ffffff30!important}
+  #appView .main{width:100%!important;min-width:0!important;margin:0!important}
+  #appView .topbar{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;gap:12px!important;width:100%!important;height:auto!important;min-height:68px!important;padding:12px 14px!important}
+  #appView .topbar h1{flex:1 1 130px!important;font-size:18px!important}
+  #appView .topbar-right{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;width:auto!important;margin-left:auto!important}
+  #appView .topbar-right>*{width:auto!important}
+  #appView .topbar-right #userEmail{display:none!important}
+  #appView .admin-menu-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;padding:10px 14px!important;border:0!important;border-radius:10px!important;background:#087da5!important;color:#fff!important;font-size:15px!important;font-weight:800!important}
+  .admin-drawer-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:1001!important;background:rgba(3,22,34,.58)!important;opacity:0!important;visibility:hidden!important;transition:opacity .25s ease,visibility .25s ease!important}
+  .admin-drawer-backdrop.visible{opacity:1!important;visibility:visible!important}
+  body.admin-drawer-active{overflow:hidden!important}
+}
+@media(min-width:901px){.admin-drawer-backdrop{display:none!important}}
+
+
+/* Admin media thumbnails: larger cards, no image cropping */
+.gallery-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))!important;gap:22px!important}
+.gallery-item{min-width:0!important;overflow:hidden!important}
+.gallery-item img{display:block!important;width:100%!important;height:320px!important;object-fit:contain!important;object-position:center!important;background:#eef3f6!important}
+@media(max-width:600px){.gallery-grid{grid-template-columns:1fr!important}.gallery-item img{height:340px!important}}
+
+/* Explicit view state prevents login and dashboard rendering together */
+#loginView[hidden],#appView[hidden]{display:none!important}
+#loginView:not([hidden]){display:flex!important}
+#appView:not([hidden]){display:block!important}
+@media(max-width:900px){
+  #appView:not([hidden]){width:100%!important;min-height:100dvh!important;overflow-x:hidden!important}
+  #appView .main{width:100%!important;min-width:0!important}
+  #appView .topbar{position:sticky!important;top:0!important;z-index:1000!important;display:flex!important;align-items:center!important;gap:10px!important;padding:10px 12px!important;min-height:66px!important;height:auto!important}
+  #appView .admin-menu-toggle{position:relative!important;z-index:1004!important;display:inline-flex!important;flex:0 0 auto!important;min-width:82px!important;min-height:44px!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:10px 12px!important;background:#087da5!important;color:#fff!important;border:0!important;border-radius:10px!important;font-weight:800!important;font-size:14px!important}
+  #appView #viewTitle{flex:1 1 auto!important;min-width:0!important;font-size:17px!important;line-height:1.2!important}
+  #appView .topbar-right{margin-left:auto!important}
+  #appView .sidebar{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;width:min(82vw,310px)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;z-index:1003!important;display:flex!important;flex-direction:column!important;transform:translateX(-110%)!important;visibility:hidden!important;transition:transform .22s ease,visibility .22s ease!important}
+  #appView .sidebar.mobile-open{transform:translateX(0)!important;visibility:visible!important}
+  #appView .admin-drawer-backdrop{position:fixed!important;inset:0!important;z-index:1002!important;display:block!important;background:rgba(0,15,25,.62)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+  #appView .admin-drawer-backdrop.visible{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+}
+
+</style>
+
+<style>
+@media(max-width:900px){
+ #appView:not([hidden]){display:block!important;position:relative!important;width:100%!important;min-height:100dvh!important;overflow-x:clip!important}
+ #appView .main{display:block!important;width:100%!important;min-width:0!important}
+ #appView .topbar{display:flex!important;position:relative!important;z-index:1100!important;align-items:center!important;flex-wrap:nowrap!important;gap:10px!important;min-height:66px!important;height:auto!important;padding:10px 12px!important}
+ #appView #adminMenuToggle{display:inline-flex!important;position:relative!important;z-index:1102!important;flex:0 0 auto!important;min-width:84px!important;min-height:44px!important;align-items:center!important;justify-content:center!important;padding:9px 12px!important;border:0!important;border-radius:10px!important;background:#087da5!important;color:#fff!important;font-size:14px!important;font-weight:800!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+ #appView #viewTitle{flex:1 1 auto!important;min-width:0!important;font-size:17px!important}
+ #appView .topbar-right{flex:0 0 auto!important;margin-left:auto!important}
+ #appView #adminSidebar{display:flex!important;position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;width:min(84vw,320px)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;z-index:1202!important;flex-direction:column!important;align-items:stretch!important;transform:translateX(-105%)!important;visibility:hidden!important;transition:transform .24s ease,visibility .24s ease!important;box-shadow:12px 0 35px rgba(0,0,0,.28)!important}
+ #appView #adminSidebar.mobile-open{transform:translateX(0)!important;visibility:visible!important}
+ #appView #adminSidebar .sidebar-nav-wrap,#appView #adminSidebar .side-label,#appView #adminSidebar .side-bottom{display:block!important}
+ #appView #adminSidebar .nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important}
+ #appView #adminSidebar .nav button{display:flex!important;width:100%!important;min-height:52px!important;text-align:left!important}
+ #appView #adminDrawerBackdrop{display:block!important;position:fixed!important;inset:0!important;z-index:1201!important;background:rgba(0,15,25,.65)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .24s ease,visibility .24s ease!important}
+ #appView #adminDrawerBackdrop.visible{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+ body.admin-drawer-active{overflow:hidden!important}
+}
+@media(min-width:901px){#adminDrawerBackdrop{display:none!important}}
+
+/* Desktop admin shell: restore the two-column dashboard layout.
+   Mobile drawer rules above remain active at 900px and below. */
+@media (min-width:901px) {
+  #appView:not([hidden]) {
+    display:grid !important;
+    grid-template-columns:270px minmax(0,1fr) !important;
+    grid-template-rows:minmax(100vh,auto) !important;
+    align-items:stretch !important;
+    width:100% !important;
+    min-height:100vh !important;
+    overflow:visible !important;
+  }
+  #appView:not([hidden]) > .sidebar {
+    grid-column:1 !important;
+    grid-row:1 !important;
+    position:sticky !important;
+    top:0 !important;
+    align-self:start !important;
+    display:flex !important;
+    flex-direction:column !important;
+    width:270px !important;
+    height:100vh !important;
+    min-height:100vh !important;
+    max-height:100vh !important;
+    overflow-y:auto !important;
+    padding:27px 18px !important;
+    gap:32px !important;
+    transform:none !important;
+    z-index:5 !important;
+  }
+  #appView:not([hidden]) > .main {
+    grid-column:2 !important;
+    grid-row:1 !important;
+    display:block !important;
+    min-width:0 !important;
+    width:100% !important;
+    max-width:none !important;
+  }
+  #appView .admin-menu-toggle { display:none !important; }
+  #appView .sidebar .sidebar-nav-wrap { display:block !important; }
+  #appView .sidebar .side-label,
+  #appView .sidebar .side-bottom { display:block !important; }
+  #appView .sidebar .nav {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    flex-direction:initial !important;
+    width:100% !important;
+    gap:7px !important;
+  }
+  #appView .sidebar .nav button {
+    display:flex !important;
+    width:100% !important;
+    min-height:48px !important;
+    justify-content:flex-start !important;
+    text-align:left !important;
+    white-space:normal !important;
+  }
+  #appView .topbar {
+    position:sticky !important;
+    top:0 !important;
+    z-index:20 !important;
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    flex-wrap:nowrap !important;
+    width:100% !important;
+    min-height:78px !important;
+    height:78px !important;
+    padding:0 clamp(24px,3vw,42px) !important;
+  }
+  #appView .topbar-right {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:flex-end !important;
+    width:auto !important;
+    gap:14px !important;
+    margin-left:auto !important;
+  }
+  #appView .topbar-right #userEmail {
+    display:block !important;
+    max-width:320px !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+    white-space:nowrap !important;
+  }
+  #appView .content {
+    width:100% !important;
+    max-width:1500px !important;
+    margin:0 auto !important;
+    padding:34px clamp(24px,3vw,42px) 52px !important;
+  }
+  #appView .page-head {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:flex-end !important;
+    justify-content:space-between !important;
+    gap:20px !important;
+  }
+  #appView .page-head > * { width:auto !important; }
+  #appView .stats {
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    gap:16px !important;
+    width:100% !important;
+  }
+  #appView .stat { min-width:0 !important; }
+  #appView .panel { overflow:visible !important; }
+  #appView .toolbar {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    width:100% !important;
+    gap:12px !important;
+  }
+  #appView .toolbar input { flex:1 1 360px !important; width:auto !important; }
+  #appView .toolbar select { flex:0 0 220px !important; width:auto !important; }
+  #appView .grid-form {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:14px 18px !important;
+  }
+  #appView .grid-form .wide { grid-column:1 / -1 !important; }
+  #appView .actions {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    flex-wrap:wrap !important;
+    width:auto !important;
+    gap:9px !important;
+  }
+  #appView .actions > * { width:auto !important; }
+  #appView .table-wrap {
+    width:100% !important;
+    overflow-x:auto !important;
+  }
+  #appView .table-wrap table {
+    display:table !important;
+    width:100% !important;
+    min-width:760px !important;
+  }
+  #appView .table-wrap thead { display:table-header-group !important; }
+  #appView .table-wrap tbody { display:table-row-group !important; }
+  #appView .table-wrap tr { display:table-row !important; }
+  #appView .table-wrap th,
+  #appView .table-wrap td {
+    display:table-cell !important;
+    width:auto !important;
+    white-space:normal !important;
+    text-align:left !important;
+  }
+  #appView .table-wrap th { white-space:nowrap !important; }
+  #appView .table-wrap td .actions {
+    display:flex !important;
+    flex-direction:row !important;
+    width:auto !important;
+    flex-wrap:nowrap !important;
+  }
+  #appView .table-wrap td .btn { width:auto !important; white-space:nowrap !important; }
+  #appView .gallery-grid {
+    display:grid !important;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr)) !important;
+    width:100% !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<section id="loginView" class="login-wrap"><form id="loginForm" class="login-card"><div class="logo">
+<a class="brand nav-brand" href="index.html" aria-label="MMD Bespoke Funerals home">
+  <img class="nav-brand-logo" src="assets/mmd-bespoke-logo.png" alt="MMD Bespoke Funerals"></a>
+</div><small class="muted">ADMIN PORTAL</small>
+<h1>Welcome back</h1><p class="muted">Sign in with your authorised MMD admin account.</p><div class="field"><label>Email address</label><input id="loginEmail" type="email" required autocomplete="username"></div><div class="field"><label>Admin PIN</label><input id="loginPassword" type="password" required autocomplete="off" inputmode="numeric" placeholder="Enter your admin PIN"></div><button class="btn" type="submit">Unlock admin portal</button><p id="loginError" class="muted" role="alert"></p><p class="muted" style="font-size:11px">Admin access must be enabled for your account in Supabase.</p></form></section>
+<div id="appView" class="shell hidden" hidden><div class="admin-drawer-backdrop" id="adminDrawerBackdrop"></div><aside class="sidebar" id="adminSidebar"><div class="logo"><span class="mark">MMD</span><span>MMD BESPOKE<br><small style="color:#a9cbd9;font-size:10px;letter-spacing:.1em">ADMIN PORTAL</small></span></div><div class="sidebar-nav-wrap"><div class="side-label">MANAGEMENT</div><nav class="nav"><button class="active" data-tab="applications">Enquiries</button><button data-tab="plans">Plans &amp; pricing</button><button data-tab="gallery">Photos &amp; videos</button><button data-tab="content">Business details</button></nav></div><div class="side-bottom">MMD Bespoke Funerals<br>Honouring Lives, Embracing Memories</div></aside>
+<main class="main"><header class="topbar"><button type="button" class="admin-menu-toggle" id="adminMenuToggle" aria-expanded="false" aria-controls="adminSidebar">☰ Menu</button><h1 id="viewTitle">Applications</h1><div class="topbar-right"><span id="userEmail" class="muted" style="font-size:12px"></span><button id="logoutBtn" class="btn ghost">Sign out</button></div></header><div class="content">
+<section id="tab-applications" class="tab"><div class="page-head"><div><h2>Customer applications</h2><p>Website enquiries saved securely in Supabase.</p></div><button class="btn secondary" id="refreshApps">Refresh</button></div><div class="stats"><div class="stat"><span>Total applications</span><strong id="statTotal">0</strong></div><div class="stat"><span>New</span><strong id="statNew">0</strong></div><div class="stat"><span>In progress</span><strong id="statProgress">0</strong></div><div class="stat"><span>Approved</span><strong id="statApproved">0</strong></div></div><div class="panel"><div class="toolbar"><input id="appSearch" placeholder="Search name, phone or plan…"><select id="statusFilter"><option value="">All statuses</option><option>New</option><option>Contacted</option><option>In Progress</option><option>Approved</option><option>Closed</option></select></div><div class="table-wrap"><table><thead><tr><th>Reference / customer</th><th>Contact</th><th>Plan</th><th>Received</th><th>Status</th><th>Actions</th></tr></thead><tbody id="applicationsBody"><tr><td colspan="6" class="empty">Loading applications…</td></tr></tbody></table></div></div></section>
+<section id="tab-plans" class="tab hidden"><div class="page-head"><div><h2>Funeral plans</h2><p>Changes here update the public plan cards on the website.</p></div><button class="btn" id="newPlanBtn">Add plan</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Plan</th><th>Category</th><th>Price</th><th>Published</th><th>Actions</th></tr></thead><tbody id="plansBody"><tr><td colspan="5" class="empty">No plans yet.</td></tr></tbody></table></div></div><div id="planEditor" class="panel hidden"><h3 id="planEditorTitle">Add a plan</h3><form id="planForm"><input id="planId" type="hidden"><div class="grid-form"><div class="field"><label>Plan name *</label><input id="planName" required></div><div class="field"><label>Category</label><input id="planCategory" value="Burial Plan"></div><div class="field"><label>Monthly price (ZAR)</label><input id="planPrice" type="number" min="0" step="0.01"></div><div class="field"><label>Price period label</label><input id="planPriceLabel" value="month"></div><div class="field"><label>Benefit / cover summary</label><input id="planBenefit"></div><div class="field"><label>Members covered</label><input id="planMembers"></div><div class="field wide"><label>Plan card image</label><input id="planImageFile" type="file" accept="image/*"><small class="muted">Upload a photo for this plan card. Leave empty to keep the current image.</small><img id="planImagePreview" class="plan-image-preview hidden" alt="Plan image preview"></div><div class="field wide"><label>Description</label><textarea id="planDescription" rows="2"></textarea></div><div class="field wide"><label>Benefits / features (one per line)</label><textarea id="planFeatures" rows="5" placeholder="Covers 14 members&#10;No waiting period"></textarea></div><div class="field"><label>Display order</label><input id="planOrder" type="number" value="0"></div></div><label class="check"><input id="planFeatured" type="checkbox"> Feature this plan</label><label class="check"><input id="planPublished" type="checkbox" checked> Publish on website</label><div class="actions"><button class="btn" type="submit">Save plan</button><button class="btn ghost" type="button" id="cancelPlan">Cancel</button></div></form></div>
+<div class="panel" id="presidentialPackageEditor" style="margin-top:22px">
+  <div class="page-head" style="margin-bottom:14px">
+    <div><h3 style="margin:0 0 5px">Presidential Package inclusions</h3>
+    <p class="muted" style="margin:0">Add, edit or remove package items. Enter one inclusion per line.</p></div>
+  </div>
+  <form id="presidentialPackageForm">
+    <div class="field wide">
+      <label for="presidentialInclusions">Package inclusions</label>
+      <textarea id="presidentialInclusions" rows="12" spellcheck="true" placeholder="Enter one package inclusion per line"></textarea>
+      <small class="muted">The public Presidential Package page will update after you save. Keep each item on its own line.</small>
+    </div>
+    <div class="actions" style="margin-top:14px">
+      <button class="btn" type="submit" id="savePresidentialPackage">Save package inclusions</button>
+      <button class="btn ghost" type="button" id="resetPresidentialPackage">Restore current default list</button>
+    </div>
+  </form>
+</div></section>
+<section id="tab-gallery" class="tab hidden">
+  <div class="page-head">
+    <div><h2>Owner media studio</h2>
+      <p>Upload photos, add YouTube or TikTok links, and control what visitors can see.</p></div>
+    </div>
+    <div class="panel">
+      <form id="galleryForm"
+      ><div class="grid-form"><div class="field">
+        <label>Photo title *</label>
+        <input id="galleryTitle" required></div><div class="field"><label>Caption</label><input id="galleryCaption"></div><div class="field wide"><label>Choose image *</label><input id="galleryFile" type="file" accept="image/*" required></div></div><label class="check"><input id="galleryPublished" type="checkbox" checked> Publish image in website gallery</label><button class="btn" type="submit" id="uploadBtn">Upload gallery image</button><div id="uploadProgress" class="muted" style="font-size:12px;margin-top:8px"></div></form></div><div class="gallery-grid" id="galleryGrid"></div><div class="page-head" style="margin-top:28px"><div><h2>Social video links</h2><p>Paste a public YouTube or TikTok link (other supported platforms also work). Videos play inside the website when embedding is allowed.</p></div></div><div class="panel"><form id="videoForm"><input id="videoId" type="hidden"><div class="grid-form"><div class="field"><label>Video title *</label><input id="videoTitle" required maxlength="120" placeholder="e.g. A message from MMD"></div><div class="field"><label>Video file (recommended)</label><input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime,video/*"><small class="muted">Upload MP4 for reliable playback directly on the MMD website.</small></div><div class="field"><label>Or video URL</label><input id="videoUrl" type="url" placeholder="Optional YouTube / TikTok / Vimeo link"></div><div class="field wide"><label>Description</label><textarea id="videoDescription" rows="2" maxlength="500" placeholder="Add a short description"></textarea></div><div class="field"><label>Display order</label><input id="videoOrder" type="number" value="0"></div></div><label class="check"><input id="videoPublished" type="checkbox" checked> Publish video on website</label><div class="actions"><button class="btn" type="submit" id="saveVideoBtn">Add video link</button><button class="btn ghost" type="button" id="cancelVideoBtn">Clear</button></div><p class="muted" style="font-size:12px;margin-top:8px"><b>Best option:</b> upload an MP4. It will play in the MMD website player without sending visitors to TikTok or YouTube. External links are embedded when the platform allows it; their own restrictions cannot be controlled by MMD.</p><div id="videoUploadProgress" class="muted" style="font-size:12px;margin-top:8px"></div></form></div><div class="gallery-grid" id="videoAdminGrid"></div><div class="page-head" style="margin-top:28px"><div><h2>Visitor comments</h2><p>Approve comments before they appear publicly. Visitors can like each video once per browser.</p></div></div><div class="panel" id="videoCommentsAdmin">Comments will appear here after the social-video database setup is completed.</div></section>
+<section id="tab-content" class="tab hidden"><div class="page-head"><div><h2>Website settings</h2><p>Manage public contact details and business information stored in Supabase.</p></div></div><div class="panel"><form id="settingsForm"><div class="grid-form"><div class="field"><label>WhatsApp number (international format)</label><input id="settingWhatsapp" value="27645582706"></div><div class="field"><label>Primary phone</label><input id="settingPhone1" value="015 023 0689"></div><div class="field"><label>Secondary phone</label><input id="settingPhone2" value="012 023 2722"></div><div class="field"><label>Business location</label><input id="settingLocation" value="Gaba Opposite Usave, Thohoyandou / Malamulele"></div><div class="field wide"><label>Website announcement / notice</label><textarea id="settingAnnouncement" rows="3"></textarea></div></div><button class="btn" type="submit">Save website settings</button></form><div class="notice">These settings are saved to Supabase as structured content. The public website contact details are currently also written in the HTML; to make every contact label update dynamically, use the provided settings integration or ask for the next deployment update.</div></div></section>
+</div></main></div><div id="toast" class="toast hidden"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="mmd-config.js"></script>
+<script src="admin.js"></script>
+<script>
+(function(){
+  function initMmdMobileMenu(){
+    var btn=document.getElementById('adminMenuToggle');
+    var drawer=document.getElementById('adminSidebar');
+    var shade=document.getElementById('adminDrawerBackdrop');
+    if(!btn||!drawer||btn.dataset.menuReady==='1') return;
+    btn.dataset.menuReady='1';
+    function closeMenu(){
+      drawer.classList.remove('mobile-open');
+      if(shade) shade.classList.remove('visible');
+      document.body.classList.remove('admin-drawer-active');
+      btn.setAttribute('aria-expanded','false');
+      btn.textContent='☰ Menu';
+    }
+    function openMenu(){
+      drawer.classList.add('mobile-open');
+      if(shade) shade.classList.add('visible');
+      document.body.classList.add('admin-drawer-active');
+      btn.setAttribute('aria-expanded','true');
+      btn.textContent='✕ Close';
+    }
+    btn.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      if(drawer.classList.contains('mobile-open')) closeMenu(); else openMenu();
+    });
+    if(shade) shade.addEventListener('click',closeMenu);
+    drawer.querySelectorAll('[data-tab]').forEach(function(item){item.addEventListener('click',function(){if(window.matchMedia('(max-width: 900px)').matches) closeMenu();});});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape') closeMenu();});
+    window.addEventListener('resize',function(){if(window.innerWidth>900) closeMenu();});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initMmdMobileMenu); else initMmdMobileMenu();
+})();
+</script>
+
+</body>
+</html>
